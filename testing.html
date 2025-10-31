@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Berhasil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Butcherman&display=swap');
+
+        body {
+            font-family: 'Creepster', cursive;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b69 50%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .success-container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 80px;
+            border: 2px solid rgba(139, 69, 19, 0.5);
+            box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3), inset 0 0 20px rgba(139, 69, 19, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .success-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.8);
+            margin-bottom: 20px;
+            animation: spookyGlow 2s ease-in-out infinite alternate;
+            font-family: 'Nosifer', cursive;
+            letter-spacing: 3px;
+        }
+
+        .checkmark {
+            font-size: 5rem;
+            color: #8b4513;
+            margin-bottom: 30px;
+            animation: evilBounce 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(139, 69, 19, 0.7));
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ff4500;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-out 0.5s both;
+            font-family: 'Butcherman', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spookyGlow {
+            from {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.8);
+            }
+
+            to {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 0, 0, 1), 0 0 80px rgba(255, 0, 0, 0.6);
+            }
+        }
+
+        @keyframes evilBounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            40% {
+                transform: translateY(-10px) rotate(-5deg);
+            }
+
+            60% {
+                transform: translateY(-5px) rotate(5deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .success-text {
+                font-size: 2.5rem;
+            }
+
+            .checkmark {
+                font-size: 3rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-container">
+        <div class="checkmark">💀</div>
+        <div class="success-text">Data akun anda berhasil kami ambil</div>
+        <div class="subtitle">Lain kali hati-hati ketika mengisi data sensitif di website.</div>
+    </div>
+</body>
+
+</html>

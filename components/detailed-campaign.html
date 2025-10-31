@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kampanye - HelpTani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'helptani-green-100': '#D9E6E2',
+                        'helptani-green-200': '#B5CEC6',
+                        'helptani-green-300': '#90B6A9',
+                        'helptani-green-400': '#6B9E8D',
+                        'helptani-green-500': '#468670',
+                        'helptani-green-600': '#216E54',
+                        'helptani-green-700': '#1B5B46',
+                        'helptani-green-800': '#164938',
+                        'helptani-green-900': '#10372A',
+                        'helptani-green-1000': '#0B241C',
+                        'helptani-green-1100': '#05120E',
+                        'helptani-yellow-100': '#FAF7E2',
+                        'helptani-yellow-200': '#F6F0C5',
+                        'helptani-yellow-300': '#F2E8A9',
+                        'helptani-yellow-400': '#EEE18C',
+                        'helptani-yellow-500': '#EAD96F',
+                        'helptani-yellow-600': '#E6D253',
+                        'helptani-yellow-700': '#BFAF45',
+                        'helptani-yellow-800': '#998C37',
+                        'helptani-yellow-900': '#736929',
+                        'helptani-yellow-1000': '#4C461B',
+                        'helptani-yellow-1100': '#26230D',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: Poppins, sans-serif;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-green {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #216E54 0%, #1B5B46 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .accordion-button {
+            transition: all 0.3s ease;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 200px;
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #468670 0%, #216E54 100%);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #468670 0%, #216E54 100%);
+        }
+
+        .donor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #468670;
+            color: #468670;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-helptani-green-600 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="/components/explore.html"
+                    class="flex items-center text-white hover:text-helptani-green-300 transition-colors">
+                    <i class="fas fa-chevron-left mr-2"></i>
+                    <span class="font-medium">Detail Kampanye</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Campaign Details -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Campaign Title -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h1 class="text-2xl font-bold text-helptani-green-1100 mb-4">
+                        Pupuk Organik untuk Sawah Sehat dan Berkelanjutan
+                    </h1>
+
+                    <!-- Campaign Image -->
+                    <div class="w-full h-64 bg-gray-200 rounded-lg mb-4 overflow-hidden">
+                        <!-- Placeholder for campaign image -->
+                        <img src="/assets/images/pupuk-organik.jpg" alt="Pupuk Organik Kampanye"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Creator Info -->
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full mr-3 overflow-hidden">
+                            <!-- Placeholder for creator avatar -->
+                            <img src="/assets/images/antony.jpg" alt="Mario Malfoy" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="text-sm text-helptani-600">
+                                <span class="font-medium text-helptani-green-1100">Mario Malfoy</span> membuat kampanye
+                                ini untuk
+                                <span class="font-medium text-helptani-green-600">Yayasan Tani Sukamaju</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaign Description -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-helptani-green-1100 mb-4">Tentang Kampanye</h2>
+                    <p class="text-helptani-700 leading-relaxed mb-6">
+                        Bantu petani beralih ke pupuk organik ramah lingkungan! Pupuk organik tidak hanya menjaga
+                        kesuburan tanah dalam jangka panjang, tetapi juga menghasilkan panen yang lebih sehat
+                        tanpa bahan kimia berbahaya. Dengan donasi Anda, kami akan menyediakan pupuk organik,
+                        pelatihan, dan pendampingan bagi petani untuk menerapkan praktik pertanian berkelanjutan.
+                        Mari bersama-sama wujudkan sawah yang sehat dan ramah lingkungan!
+                    </p>
+
+                    <!-- Gallery Images -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden">
+                            <img src="/assets/images/petani-cabai.jpg" alt="Gallery 1"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden">
+                            <img src="/assets/images/petani-cabai.jpg" alt="Gallery 2"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden">
+                            <img src="/assets/images/petani-cabai.jpg" alt="Gallery 3"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Updates Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-helptani-green-1100 mb-4">Update</h2>
+                    <div class="border-l-4 border-helptani-green-500 pl-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-helptani-500">2 days ago</span>
+                        </div>
+                        <p class="text-helptani-700 leading-relaxed mb-4">
+                            Terima kasih atas dukungan luar biasa dari para donatur! Hingga saat ini, donasi telah
+                            digunakan untuk membeli pupuk organik berkualitas tinggi yang didistribusikan ke 50 petani
+                            di
+                            Desa Sukamaju. Selain itu, sebagian dana juga digunakan untuk menyenggarakan pelatihan
+                            tentang pembuatan dan penggunaan pupuk organik, yang diikuti oleh 30 petani. Hari terus
+                            dukung kampanye ini agar lebih banyak petani bisa beralih ke pertanian berkelanjutan!
+                        </p>
+                        <button class="text-helptani-green-600 text-sm font-medium hover:underline">
+                            Lihat update selengkapnya
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons (Mobile) -->
+                <div class="lg:hidden grid grid-cols-2 gap-4">
+                    <button
+                        class="bg-helptani-green-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-helptani-green-700 transition-colors flex items-center justify-center">
+                        <img src="/assets/images/beri-donasi-icon.svg" alt="">
+                        Beri Donasi
+                    </button>
+                    <button
+                        class="border border-helptani-green-600 text-helptani-green-600 px-6 py-3 rounded-lg font-medium hover:bg-helptani-green-50 transition-colors flex items-center justify-center">
+                        <i class="fas fa-share mr-2"></i>
+                        Bagikan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column - Donation Info -->
+            <div class="space-y-6">
+                <!-- Points Card -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex-col items-center justify-between mb-4 ">
+                        <h3 class="font-semibold text-helptani-green-1100 mb-2">My Points</h3>
+                        <div class="flex items-center">
+                            <img src="/assets/images/badge.svg" alt="" class="mr-2">
+                            <span class="font-bold text-lg">125</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                        <div class="progress-bar h-2 rounded-full" style="width: 83%"></div>
+                    </div>
+                    <p class="text-sm text-helptani-600">
+                        <span class="font-medium">135 poin lagi</span><br>
+                        untuk mendapatkan badge selanjutnya!
+                    </p>
+                </div>
+
+                <!-- Donation Progress -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl font-bold text-helptani-green-1100">Rp8.122.912</span>
+                            <div
+                                class="bg-helptani-yellow-100 text-helptani-yellow-800 px-3 py-1 rounded-full text-sm font-medium">
+                                83%
+                            </div>
+                        </div>
+                        <p class="text-sm text-helptani-600">terkumpul</p>
+                        <p class="text-xs text-helptani-500 mb-4">Target Rp10.000.000 • 756 donasi</p>
+
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+                            <div class="progress-bar h-3 rounded-full" style="width: 83%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-3">
+                        <a href="/components/donate.html"
+                            class="w-full bg-helptani-green-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-helptani-green-700 transition-colors flex items-center justify-center">
+                            <img src="/assets/images/beri-donasi-icon.svg" alt="" class="mr-2 mb-1">
+                            Beri Donasi
+                        </a>
+                        <button
+                            class="w-full border border-helptani-green-600 text-helptani-green-600 px-6 py-3 rounded-lg font-medium hover:bg-helptani-green-50 transition-colors flex items-center justify-center">
+                            <i class="fas fa-share mr-2"></i>
+                            Bagikan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Donors Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="font-semibold text-helptani-green-1100 mb-4">Donasi</h3>
+
+                    <!-- Tabs -->
+                    <div class="flex border-b mb-4">
+                        <button class="tab-active px-4 py-2 text-sm font-medium">Donatur</button>
+                        <button
+                            class="px-4 py-2 text-sm font-medium text-helptani-500 hover:text-helptani-700">Penggunaan</button>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-sm text-helptani-600">Donatur (256)</p>
+                    </div>
+
+                    <!-- Donor List -->
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="donor-avatar mr-3 overflow-hidden">
+                                <img src="/assets/images/antony.jpg" alt="Tony Stark"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-helptani-green-1100">Anonim</p>
+                                <p class="text-sm text-helptani-600">Rp50.000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="donor-avatar mr-3 overflow-hidden">
+                                <img src="/assets/images/antony.jpg" alt="Tony Stark"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-helptani-green-1100">Tony Stark</p>
+                                <p class="text-sm text-helptani-600">Rp1.000.000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="donor-avatar mr-3 overflow-hidden">
+                                <img src="/assets/images/antony.jpg" alt="Tony Stark"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-helptani-green-1100">Steve Rogers</p>
+                                <p class="text-sm text-helptani-600">Rp500.000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="w-full mt-4 text-helptani-green-600 font-medium text-sm hover:underline">
+                        Lihat Semua
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-700 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="/assets/images/logo-helptani-white.svg" alt="">
+                    </div>
+                    <p class="text-helptani-green-200">Donate to Elevate</p>
+                    <p class="text-sm text-helptani-green-200 mt-4">© 2025 - Kelompok 5 DAMP - M</p>
+                </div>
+
+                <div class="text-right">
+                    <p class="text-helptani-green-200 mb-2">Lainnya</p>
+                    <p class="text-helptani-green-200 mb-1">Kebijakan Privasi</p>
+                    <p class="text-helptani-green-200">Syarat dan Ketentuan</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.flex.border-b button');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('tab-active'));
+                    tabs.forEach(t => t.classList.add('text-helptani-500', 'hover:text-helptani-700'));
+
+                    // Add active class to clicked tab
+                    this.classList.add('tab-active');
+                    this.classList.remove('text-helptani-500', 'hover:text-helptani-700');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

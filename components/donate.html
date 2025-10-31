@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Donasi - HelpTani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'helptani-green-100': '#D9E6E2',
+                        'helptani-green-200': '#B5CEC6',
+                        'helptani-green-300': '#90B6A9',
+                        'helptani-green-400': '#6B9E8D',
+                        'helptani-green-500': '#468670',
+                        'helptani-green-600': '#216E54',
+                        'helptani-green-700': '#1B5B46',
+                        'helptani-green-800': '#164938',
+                        'helptani-green-900': '#10372A',
+                        'helptani-green-1000': '#0B241C',
+                        'helptani-green-1100': '#05120E',
+                        'helptani-yellow-100': '#FAF7E2',
+                        'helptani-yellow-200': '#F6F0C5',
+                        'helptani-yellow-300': '#F2E8A9',
+                        'helptani-yellow-400': '#EEE18C',
+                        'helptani-yellow-500': '#EAD96F',
+                        'helptani-yellow-600': '#E6D253',
+                        'helptani-yellow-700': '#BFAF45',
+                        'helptani-yellow-800': '#998C37',
+                        'helptani-yellow-900': '#736929',
+                        'helptani-yellow-1000': '#4C461B',
+                        'helptani-yellow-1100': '#26230D',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: Poppins, sans-serif;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-green {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #216E54 0%, #1B5B46 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .accordion-button {
+            transition: all 0.3s ease;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 200px;
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #468670 0%, #216E54 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-helptani-green-600 text-white">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="/assets/images/logo-helptani-white.svg" alt="">
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <div class="relative group">
+                    <button class="flex items-center space-x-1 hover:text-helptani-green-200">
+                        <span>Donasi</span>
+                    </button>
+                </div>
+                <a href="/components/explore.html" class="relative group">
+                    <button class="flex items-center space-x-1 hover:text-helptani-green-200">
+                        <span>Buat Kampanye</span>
+                    </button>
+                </a>
+                <button id="masukBtn"
+                    class="px-4 py-2 border border-white rounded-lg hover:bg-white hover:text-emerald-700 transition">
+                    Masuk
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <div class="max-w-2xl mx-auto">
+            <!-- Back Button -->
+            <a href="/components/detailed-campaign.html"
+                class="flex items-center text-gray-600 hover:text-gray-800 mb-6 transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Kembali
+            </a>
+
+            <!-- Donation Card -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <!-- Campaign Info -->
+                <div class="text-center mb-8">
+                    <p class="text-gray-600 mb-4">Anda mendukung <span
+                            class="text-helptani-green-800 font-semibold">Pupuk Organik untuk Sawah Sehat dan
+                            Berkelanjutan</span></p>
+
+                    <!-- Campaign Image -->
+                    <div class="mb-4">
+                        <!-- Ganti src dengan path gambar kampanye Anda -->
+                        <img src="/assets/images/pupuk-organik.jpg" alt="Pupuk Organik untuk Sawah"
+                            class="w-48 h-32 object-cover rounded-lg mx-auto">
+                    </div>
+
+                    <p class="text-gray-600">Donasi Anda akan bermanfaat untuk <span
+                            class="text-helptani-yellow-800 font-semibold">Yayasan Tani Sukamaju</span></p>
+                </div>
+
+                <!-- Donation Amount Selection -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Pilih Nominal Donasi</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <button
+                            class="donation-btn border-2 border-gray-200 rounded-lg py-3 px-4 text-gray-700 hover:border-helptani-green-600 hover:text-helptani-green-600 transition-all"
+                            data-amount="25000">
+                            25.000
+                        </button>
+                        <button
+                            class="donation-btn border-2 border-gray-200 rounded-lg py-3 px-4 text-gray-700 hover:border-helptani-green-600 hover:text-helptani-green-600 transition-all"
+                            data-amount="50000">
+                            50.000
+                        </button>
+                        <button
+                            class="donation-btn border-2 border-helptani-green-600 bg-helptani-green-600 rounded-lg py-3 px-4 text-white transition-all"
+                            data-amount="100000">
+                            100.000
+                        </button>
+                        <button
+                            class="donation-btn border-2 border-gray-200 rounded-lg py-3 px-4 text-gray-700 hover:border-helptani-green-600 hover:text-helptani-green-600 transition-all"
+                            data-amount="500000">
+                            500.000
+                        </button>
+                    </div>
+
+                    <!-- Custom Amount Input -->
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">Rp</span>
+                        <input type="number" id="customAmount"
+                            class="w-full border-2 border-gray-200 rounded-lg py-4 pl-12 pr-4 text-right text-xl font-semibold focus:border-helptani-green-600 focus:outline-none"
+                            value="100000">
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Metode Pembayaran</h3>
+                    <div class="space-y-3">
+                        <label
+                            class="flex items-center p-4 border-2 border-helptani-green-600 bg-helptani-green-50 rounded-lg cursor-pointer">
+                            <input type="radio" name="payment" value="qris" checked
+                                class="text-helptani-green-600 mr-3">
+                            <span class="text-gray-700">QRIS</span>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:border-helptani-green-600 transition-all">
+                            <input type="radio" name="payment" value="bank" class="text-helptani-green-600 mr-3">
+                            <span class="text-gray-700">Transfer Bank</span>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:border-helptani-green-600 transition-all">
+                            <input type="radio" name="payment" value="card" class="text-helptani-green-600 mr-3">
+                            <span class="text-gray-700">Kartu Kredit/Debit</span>
+                        </label>
+                        <label
+                            class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:border-helptani-green-600 transition-all">
+                            <input type="radio" name="payment" value="ewallet" class="text-helptani-green-600 mr-3">
+                            <span class="text-gray-700">E-Wallet</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Donor Information -->
+                <div class="mb-8">
+                    <p class="text-center text-helptani-green-600 font-medium mb-4">Masuk <span class="text-helptani-green-1000
+                        ">atau lengkapi data di bawah
+                            ini</span> </p>
+
+                    <div class="space-y-4">
+                        <input type="text" id="donorName" placeholder="Nama Lengkap"
+                            class="w-full border border-gray-300 rounded-lg py-3 px-4 focus:border-helptani-green-600 focus:outline-none"
+                            value="Kolo Muani R.">
+                        <input type="email" id="donorEmail" placeholder="Email atau Nomor Handphone"
+                            class="w-full border border-gray-300 rounded-lg py-3 px-4 focus:border-helptani-green-600 focus:outline-none"
+                            value="kolomuani@gmail.com">
+                    </div>
+
+                    <!-- Options -->
+                    <div class="mt-6 space-y-3">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="text-helptani-green-600 mr-3 rounded">
+                            <span class="text-sm text-gray-600">Sembunyikan nama saya (donasi sebagai anonim)</span>
+                            <div
+                                class="ml-2 w-6 h-6 bg-helptani-green-600 rounded-full flex items-center justify-center">
+                                <span class="text-white text-xs">?</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-center">
+                            <input type="checkbox" class="text-helptani-green-600 mr-3 rounded">
+                            <span class="text-sm text-gray-600">Berikan saya notifikasi update penggunaan donasi</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <a href="/components/payment.html"
+                    class="w-full bg-helptani-green-600 text-white py-4 rounded-lg font-semibold hover:bg-helptani-green-700 transition-all flex items-center justify-center">
+                    Lanjutkan Pembayaran
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-700 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="/assets/images/logo-helptani-white.svg" alt="">
+                    </div>
+                    <p class="text-helptani-green-200">Donate to Elevate</p>
+                    <p class="text-sm text-helptani-green-200 mt-4">© 2025 - Kelompok 5 DAMP - M</p>
+                </div>
+
+                <div class="text-right">
+                    <p class="text-helptani-green-200 mb-2">Lainnya</p>
+                    <p class="text-helptani-green-200 mb-1">Kebijakan Privasi</p>
+                    <p class="text-helptani-green-200">Syarat dan Ketentuan</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Donation amount selection
+        const donationBtns = document.querySelectorAll('.donation-btn');
+        const customAmountInput = document.getElementById('customAmount');
+
+        donationBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                donationBtns.forEach(b => {
+                    b.classList.remove('border-helptani-green-600', 'bg-helptani-green-600', 'text-white');
+                    b.classList.add('border-gray-200', 'text-gray-700');
+                });
+
+                // Add active class to clicked button
+                btn.classList.remove('border-gray-200', 'text-gray-700');
+                btn.classList.add('border-helptani-green-600', 'bg-helptani-green-600', 'text-white');
+
+                // Update custom amount input
+                const amount = btn.dataset.amount;
+                customAmountInput.value = amount;
+            });
+        });
+
+        // Custom amount input change
+        customAmountInput.addEventListener('input', () => {
+            // Remove active class from all preset buttons
+            donationBtns.forEach(btn => {
+                btn.classList.remove('border-helptani-green-600', 'bg-helptani-green-600', 'text-white');
+                btn.classList.add('border-gray-200', 'text-gray-700');
+            });
+
+            // Check if current value matches any preset amount
+            const currentValue = customAmountInput.value;
+            donationBtns.forEach(btn => {
+                if (btn.dataset.amount === currentValue) {
+                    btn.classList.remove('border-gray-200', 'text-gray-700');
+                    btn.classList.add('border-helptani-green-600', 'bg-helptani-green-600', 'text-white');
+                }
+            });
+        });
+
+        // Payment method selection
+        const paymentRadios = document.querySelectorAll('input[name="payment"]');
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                // Remove active styling from all labels
+                document.querySelectorAll('label').forEach(label => {
+                    if (label.querySelector('input[name="payment"]')) {
+                        label.classList.remove('border-helptani-green-600', 'bg-helptani-green-50');
+                        label.classList.add('border-gray-200');
+                    }
+                });
+
+                // Add active styling to selected label
+                if (radio.checked) {
+                    const label = radio.closest('label');
+                    label.classList.remove('border-gray-200');
+                    label.classList.add('border-helptani-green-600', 'bg-helptani-green-50');
+                }
+            });
+        });
+
+        // Form submission
+    </script>
+</body>
+
+</html>

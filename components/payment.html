@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpTani - Instruksi Pembayaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'helptani-green-100': '#D9E6E2',
+                        'helptani-green-200': '#B5CEC6',
+                        'helptani-green-300': '#90B6A9',
+                        'helptani-green-400': '#6B9E8D',
+                        'helptani-green-500': '#468670',
+                        'helptani-green-600': '#216E54',
+                        'helptani-green-700': '#1B5B46',
+                        'helptani-green-800': '#164938',
+                        'helptani-green-900': '#10372A',
+                        'helptani-green-1000': '#0B241C',
+                        'helptani-green-1100': '#05120E',
+                        'helptani-yellow-100': '#FAF7E2',
+                        'helptani-yellow-200': '#F6F0C5',
+                        'helptani-yellow-300': '#F2E8A9',
+                        'helptani-yellow-400': '#EEE18C',
+                        'helptani-yellow-500': '#EAD96F',
+                        'helptani-yellow-600': '#E6D253',
+                        'helptani-yellow-700': '#BFAF45',
+                        'helptani-yellow-800': '#998C37',
+                        'helptani-yellow-900': '#736929',
+                        'helptani-yellow-1000': '#4C461B',
+                        'helptani-yellow-1100': '#26230D',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: Poppins, sans-serif;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-green {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #216E54 0%, #1B5B46 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .accordion-button {
+            transition: all 0.3s ease;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 200px;
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #468670 0%, #216E54 100%);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #468670 0%, #216E54 100%);
+        }
+
+        .donor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #468670;
+            color: #468670;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            display: inline-block;
+        }
+
+        .payment-timer {
+            background: linear-gradient(135deg, #468670 0%, #216E54 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-helptani-green-600 text-white">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="/assets/images/logo-helptani-white.svg" alt="">
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <div class="relative group">
+                    <button class="flex items-center space-x-1 hover:text-helptani-green-200">
+                        <span>Donasi</span>
+                    </button>
+                </div>
+                <a href="/components/explore.html" class="relative group">
+                    <button class="flex items-center space-x-1 hover:text-helptani-green-200">
+                        <span>Buat Kampanye</span>
+                    </button>
+                </a>
+                <button id="masukBtn"
+                    class="px-4 py-2 border border-white rounded-lg hover:bg-white hover:text-emerald-700 transition">
+                    Masuk
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-2xl">
+        <!-- Back Button -->
+        <a href="/components/donate.html"
+            class="flex items-center text-gray-600 hover:text-helptani-green-600 mb-6 transition-colors">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Kembali
+        </a>
+
+        <!-- Payment Timer Card -->
+        <div class="payment-timer text-white p-4 rounded-t-lg mb-0">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm opacity-90">Batas waktu pembayaran</p>
+                    <p class="font-semibold">Senin, 25 Mei 2025 10:23 WIB</p>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span id="countdown" class="font-bold text-lg">09:46</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="bg-white p-6 rounded-b-lg border border-t-0 border-gray-200 mb-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-lg font-semibold text-gray-800">Scan QR Code</h2>
+                <img src="/assets/images/image 2.svg" alt="QRIS" class="h-8">
+            </div>
+
+            <!-- QR Code -->
+            <div class="flex justify-center mb-6">
+                <div class="qr-container">
+                    <div class="w-48 h-48 bg-white flex items-center justify-center">
+                        <img src="/assets/images/image 3.svg" alt="QR Code" class="w-full h-full object-contain">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Donation -->
+            <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+                <span class="text-gray-600">Total Donasi</span>
+                <span class="text-2xl font-bold text-gray-800">Rp100.000</span>
+            </div>
+        </div>
+
+        <!-- Payment Guide -->
+        <div class="bg-white rounded-lg border border-gray-200 mb-6">
+            <div class="p-4 border-b border-gray-200">
+                <button onclick="toggleAccordion()" class="w-full flex items-center justify-between text-left">
+                    <span class="font-medium text-gray-800">Panduan Pembayaran</span>
+                    <svg id="accordion-icon" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="accordion-content" class="accordion-content">
+                <div class="p-4 space-y-3 text-sm text-gray-600">
+                    <div class="flex items-start space-x-3">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 bg-helptani-green-100 text-helptani-green-600 rounded-full text-xs font-bold flex-shrink-0">1</span>
+                        <p>Buka aplikasi mobile banking atau e-wallet yang mendukung QRIS</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 bg-helptani-green-100 text-helptani-green-600 rounded-full text-xs font-bold flex-shrink-0">2</span>
+                        <p>Pilih menu "Scan QR" atau "Bayar dengan QR"</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 bg-helptani-green-100 text-helptani-green-600 rounded-full text-xs font-bold flex-shrink-0">3</span>
+                        <p>Arahkan kamera ke QR Code di atas</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 bg-helptani-green-100 text-helptani-green-600 rounded-full text-xs font-bold flex-shrink-0">4</span>
+                        <p>Pastikan nominal pembayaran sesuai dengan total donasi</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 bg-helptani-green-100 text-helptani-green-600 rounded-full text-xs font-bold flex-shrink-0">5</span>
+                        <p>Konfirmasi pembayaran dan selesai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complete Payment Button -->
+        <button id="completePaymentBtn"
+            class="w-full bg-helptani-green-600 text-white py-4 rounded-lg font-semibold hover:bg-helptani-green-700 transition-colors">
+            SELESAI PEMBAYARAN
+        </button>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-700 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="/assets/images/logo-helptani-white.svg" alt="">
+                    </div>
+                    <p class="text-helptani-green-200">Donate to Elevate</p>
+                    <p class="text-sm text-helptani-green-200 mt-4">© 2025 - Kelompok 5 DAMP - M</p>
+                </div>
+
+                <div class="text-right">
+                    <p class="text-helptani-green-200 mb-2">Lainnya</p>
+                    <p class="text-helptani-green-200 mb-1">Kebijakan Privasi</p>
+                    <p class="text-helptani-green-200">Syarat dan Ketentuan</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            let minutes = 9;
+            let seconds = 46;
+
+            function tick() {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        countdownElement.textContent = '00:00';
+                        return;
+                    }
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    seconds--;
+                }
+
+                const displayMinutes = minutes.toString().padStart(2, '0');
+                const displaySeconds = seconds.toString().padStart(2, '0');
+                countdownElement.textContent = `${displayMinutes}:${displaySeconds}`;
+            }
+
+            // Update every second
+            setInterval(tick, 1000);
+        }
+
+        // Toggle Accordion
+        function toggleAccordion() {
+            const content = document.getElementById('accordion-content');
+            const icon = document.getElementById('accordion-icon');
+
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Initialize countdown when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCountdown();
+        });
+
+        document.getElementById('completePaymentBtn').addEventListener('click', function () {
+            window.location.href = 'explore.html';
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Kampanye - HelpTani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'helptani-green-100': '#D9E6E2',
+                        'helptani-green-200': '#B5CEC6',
+                        'helptani-green-300': '#90B6A9',
+                        'helptani-green-400': '#6B9E8D',
+                        'helptani-green-500': '#468670',
+                        'helptani-green-600': '#216E54',
+                        'helptani-green-700': '#1B5B46',
+                        'helptani-green-800': '#164938',
+                        'helptani-green-900': '#10372A',
+                        'helptani-green-1000': '#0B241C',
+                        'helptani-green-1100': '#05120E',
+                        'helptani-yellow-100': '#FAF7E2',
+                        'helptani-yellow-200': '#F6F0C5',
+                        'helptani-yellow-300': '#F2E8A9',
+                        'helptani-yellow-400': '#EEE18C',
+                        'helptani-yellow-500': '#EAD96F',
+                        'helptani-yellow-600': '#E6D253',
+                        'helptani-yellow-700': '#BFAF45',
+                        'helptani-yellow-800': '#998C37',
+                        'helptani-yellow-900': '#736929',
+                        'helptani-yellow-1000': '#4C461B',
+                        'helptani-yellow-1100': '#26230D',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: Poppins, sans-serif;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-green {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #216E54 0%, #1B5B46 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card.selected {
+            background-color: #D9E6E2;
+            border-color: #468670;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(70, 134, 112, 0.2);
+        }
+
+        .file-upload-area {
+            border: 2px dashed #B5CEC6;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-area:hover {
+            border-color: #468670;
+            background-color: #F9FAFB;
+        }
+
+        .file-upload-area.dragover {
+            border-color: #468670;
+            background-color: #D9E6E2;
+        }
+
+        .preview-button {
+            background: linear-gradient(135deg, #468670 0%, #216E54 100%);
+        }
+
+        .preview-button:hover {
+            background: linear-gradient(135deg, #216E54 0%, #1B5B46 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-helptani-green-600 text-white">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="/assets/images/logo-helptani-white.svg" alt="">
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <div class="relative group">
+                    <button class="flex items-center space-x-1 hover:text-helptani-green-200">
+                        <span>Donasi</span>
+                    </button>
+                </div>
+                <a href="/components/explore.html" class="relative group">
+                    <button class="flex items-center space-x-1 hover:text-helptani-green-200">
+                        <span>Buat Kampanye</span>
+                    </button>
+                </a>
+                <button id="masukBtn"
+                    class="px-4 py-2 border border-white rounded-lg hover:bg-white hover:text-emerald-700 transition">
+                    Masuk
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Buat <span class="text-helptani-green-600">Kampanye</span>
+            </h1>
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <!-- Form Header -->
+            <div class="bg-helptani-green-600 text-white px-6 py-4">
+                <h2 class="text-xl font-semibold">Lengkapi Detail Kampanye</h2>
+            </div>
+
+            <!-- Form Content -->
+            <div class="p-6 space-y-6">
+                <!-- Judul -->
+                <div>
+                    <label class="block text-sm font-semibold text-helptani-green-600 mb-2">Judul</label>
+                    <input type="text"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-helptani-green-500 focus:border-helptani-green-500 transition-colors"
+                        placeholder="Sawah Mandiri: Pendanaan Alat & Bibit untuk Kelompok Tani Sumber Rezeki"
+                        value="Sawah Mandiri: Pendanaan Alat & Bibit untuk Kelompok Tani Sumber Rezeki">
+                </div>
+
+                <!-- Penerima -->
+                <div>
+                    <label class="block text-sm font-semibold text-helptani-green-600 mb-2">Penerima</label>
+                    <input type="text"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-helptani-green-500 focus:border-helptani-green-500 transition-colors"
+                        placeholder="Kelompok Tani Sumber Rezeki" value="Kelompok Tani Sumber Rezeki">
+                </div>
+
+                <!-- Kategori -->
+                <div>
+                    <label class="block text-sm font-semibold text-helptani-green-600 mb-4">Kategori</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <!-- Teknologi dan Inovasi -->
+                        <div class="category-card p-4 border border-gray-200 rounded-lg text-center bg-white">
+                            <div
+                                class="w-12 h-12 mx-auto mb-3 bg-helptani-green-200 rounded-lg flex items-center justify-center">
+                                <img src="/assets/images/teknologi tani.svg" alt="">
+                            </div>
+                            <h3 class="text-sm font-medium text-helptani-green-600 mb-1">Teknologi dan Inovasi</h3>
+                        </div>
+
+                        <!-- Alat dan Bahan Tani - Selected -->
+                        <div class="category-card selected p-4 border-2 rounded-lg text-center">
+                            <div
+                                class="w-12 h-12 mx-auto mb-3 bg-helptani-green-200 rounded-lg flex items-center justify-center">
+                                <img src="/assets/images/tractor-icon.svg" alt="">
+                            </div>
+                            <h3 class="text-sm font-medium text-helptani-green-600 mb-1">Alat dan Bahan Tani</h3>
+                        </div>
+
+                        <!-- Bibit dan Pupuk -->
+                        <div class="category-card p-4 border border-gray-200 rounded-lg text-center bg-white">
+                            <div
+                                class="w-12 h-12 mx-auto mb-3 bg-helptani-green-200 rounded-lg flex items-center justify-center">
+                                <img src="/assets/images/bibit-icon.svg" alt="">
+                            </div>
+                            <h3 class="text-sm font-medium text-helptani-green-600 mb-1">Bibit dan Pupuk</h3>
+                        </div>
+
+                        <!-- Petani Muda -->
+                        <div class="category-card p-4 border border-gray-200 rounded-lg text-center bg-white">
+                            <div
+                                class="w-12 h-12 mx-auto mb-3 bg-helptani-green-200 rounded-lg flex items-center justify-center">
+                                <img src="/assets/images/petani-muda-icon.svg" alt="">
+                            </div>
+                            <h3 class="text-sm font-medium text-helptani-green-600 mb-1">Petani Muda</h3>
+                        </div>
+
+                        <!-- Irigasi dan Keberlanjutan -->
+                        <div class="category-card p-4 border border-gray-200 rounded-lg text-center bg-white">
+                            <div
+                                class="w-12 h-12 mx-auto mb-3 bg-helptani-green-200 rounded-lg flex items-center justify-center">
+                                <img src="/assets/images/irigasi-icon.svg" alt="">
+                            </div>
+                            <h3 class="text-sm font-medium text-helptani-green-600 mb-1">Irigasi dan Keberlanjutan</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cerita Kampanye -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Cerita Kampanye</label>
+                    <textarea rows="6"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-helptani-green-500 focus:border-helptani-green-500 transition-colors resize-none"
+                        placeholder="Ceritakan detail kampanye Anda...">Bantu Kelompok Tani Sumber Rezeki mewujudkan sawah mandiri! Dengan donasi Anda, kami akan menyediakan alat pertanian modern dan bibit unggul untuk meningkatkan produktivitas sawah mereka. Dukungan ini akan membantu 30 petani menghemat waktu, mengurangi biaya produksi, dan meningkatkan hasil panen. Mari bersama-sama wujudkan kemandirian petani dan ketahanan pangan Indonesia!</textarea>
+                </div>
+
+                <!-- Foto dan Target -->
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <!-- Foto -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Foto</label>
+                        <div class="file-upload-area rounded-lg p-6 text-center">
+                            <!-- Campaign Image akan diletakkan di sini -->
+                            <img src="/assets/images/petani-padi.jpg" alt="Campaign Image"
+                                class="w-full h-48 object-cover rounded-lg mb-4">
+                            <div class="flex items-center justify-center space-x-2 text-helptani-green-600">
+                                <i class="fas fa-cloud-upload-alt text-2xl"></i>
+                                <span class="text-sm">Klik untuk upload atau drag & drop</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">PNG, JPG hingga 10MB</p>
+                        </div>
+                    </div>
+
+                    <!-- Target dan Tenggat -->
+                    <div class="space-y-4">
+                        <!-- Target -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Target</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">Rp</span>
+                                <input type="text"
+                                    class="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-helptani-green-500 focus:border-helptani-green-500 transition-colors"
+                                    value="1.500.000">
+                            </div>
+                        </div>
+
+                        <!-- Tenggat Waktu -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tenggat Waktu</label>
+                            <input type="date"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-helptani-green-500 focus:border-helptani-green-500 transition-colors"
+                                value="2025-05-30">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Button -->
+                <div class="pt-6">
+                    <a href="/components/preview.html"
+                        class="preview-button w-full text-white py-3 px-6 rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-eye"></i>
+                        <span>Lihat preview kampanye</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-700 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="/assets/images/logo-helptani-white.svg" alt="">
+                    </div>
+                    <p class="text-helptani-green-200">Donate to Elevate</p>
+                    <p class="text-sm text-helptani-green-200 mt-4">© 2025 - Kelompok 5 DAMP - M</p>
+                </div>
+
+                <div class="text-right">
+                    <p class="text-helptani-green-200 mb-2">Lainnya</p>
+                    <p class="text-helptani-green-200 mb-1">Kebijakan Privasi</p>
+                    <p class="text-helptani-green-200">Syarat dan Ketentuan</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Category selection functionality
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function () {
+                // Remove selected class from all cards
+                document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
+                // Add selected class to clicked card
+                this.classList.add('selected');
+            });
+        });
+
+        // File upload functionality
+        const uploadArea = document.querySelector('.file-upload-area');
+
+        uploadArea.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function (e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function (e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            // Handle file drop here
+            console.log('Files dropped:', e.dataTransfer.files);
+        });
+
+        uploadArea.addEventListener('click', function () {
+            // Create and trigger file input
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.onchange = function (e) {
+                // Handle file selection here
+                console.log('File selected:', e.target.files[0]);
+            };
+            fileInput.click();
+        });
+
+        // Format currency in target input
+        const targetInput = document.querySelector('input[value="1.500.000"]');
+        targetInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            e.target.value = value;
+        });
+    </script>
+</body>
+
+</html>

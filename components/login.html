@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - HelpTani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'helptani-green-100': '#D9E6E2',
+                        'helptani-green-200': '#B5CEC6',
+                        'helptani-green-300': '#90B6A9',
+                        'helptani-green-400': '#6B9E8D',
+                        'helptani-green-500': '#468670',
+                        'helptani-green-600': '#216E54',
+                        'helptani-green-700': '#1B5B46',
+                        'helptani-green-800': '#164938',
+                        'helptani-green-900': '#10372A',
+                        'helptani-green-1000': '#0B241C',
+                        'helptani-green-1100': '#05120E',
+                        'helptani-yellow': '#F59E0B',
+                        'helptani-yellow-light': '#FDE68A'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-green {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl relative shadow-xl max-w-4xl w-full overflow-hidden">
+        <nav class="w-full bg-white px-6 py-4">
+            <div class="mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-144 h-45 flex top-4 left-4 absolute items-center justify-center">
+                        <img src="/assets/images/logo.svg" alt="Logo" class="p-8">
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row">
+            <!-- Left Section - Illustration -->
+            <div
+                class="lg:w-1/2 p-8 flex items-center justify-center bg-gradient-to-br from-helptani-green-light to-helptani-green">
+                <div class="text-center">
+                    <!-- Farmer Illustration -->
+                    <div class="relative animate-bounce-gentle">
+                        <div class="text-center">
+                            <div class="w-483 h-444 rounded-full flex items-center justify-center mb-4 ml-4">
+                                <img src="/assets/images/farmer.svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section - Registration Form -->
+            <div class="lg:w-1/2 p-8">
+                <div class="max-w-md mx-auto">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Masuk</h2>
+
+                    <form id="registerForm" class="space-y-6">
+                        <!-- Email Field -->
+                        <div class="form-element animate-fade-in">
+                            <label for="email"
+                                class="block text-sm font-medium text-helptani-green-600 mb-2">Email</label>
+                            <input type="email" id="email" name="email"
+                                class="w-full px-4 py-3 border border-helptani-green-600 rounded-lg focus:ring-2 focus:ring-helptani-green focus:border-transparent outline-none transition-all duration-200 hover:border-helptani-green-light"
+                                placeholder="Masukkan email Anda" required>
+                        </div>
+
+                        <!-- Phone Number Field -->
+                        <div class="form-element animate-fade-in" style="animation-delay: 0.1s;">
+                            <label for="phone" class="block text-sm font-medium text-helptani-green-600 mb-2">Kata
+                                Sandi</label>
+                            <input type="tel" id="phone" name="phone"
+                                class="w-full px-4 py-3 border border-helptani-green-600 rounded-lg focus:ring-2 focus:ring-helptani-green focus:border-transparent outline-none transition-all duration-200 hover:border-helptani-green-light"
+                                placeholder="Masukkan Kata Sandi" required>
+                        </div>
+
+                        <!-- Password Confirmation Field -->
+                        <div class="form-element animate-fade-in" style="animation-delay: 0.2s;">
+                            <label for="password"
+                                class="block text-sm font-medium text-helptani-green-600 mb-2">Konfirmasi
+                                Kata Sandi</label>
+                            <input type="password" id="password" name="password"
+                                class="w-full px-4 py-3 border border-helptani-green-600 rounded-lg focus:ring-2 focus:ring-helptani-green focus:border-transparent outline-none transition-all duration-200 hover:border-helptani-green-light"
+                                placeholder="Masukkan kata sandi" required>
+                        </div>
+
+                        <!-- Privacy Policy Checkbox -->
+                        <div class="flex justify-between items-center form-element animate-fade-in"
+                            style="animation-delay: 0.3s;">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="privacy" name="privacy"
+                                    class="w-4 h-4 text-helptani-green border-helptani-green-600 rounded focus:ring-helptani-green-600 transition-colors duration-200">
+                                <label for="privacy" class="text-sm text-helptani-green-600 leading-relaxed">
+                                    Ingat saya
+                                </label>
+                            </div>
+                            <a href="" class="text-xs">Lupa Kata Sandi?</a>
+                        </div>
+
+                        <!-- Register Button -->
+                        <button type="submit" id="masukBtn"
+                            class="w-full bg-helptani-green-600 hover:bg-helptani-green-dark text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl form-element animate-fade-in"
+                            style="animation-delay: 0.4s;">
+                            MASUK
+                        </button>
+
+                        <!-- Google Login Button -->
+                        <button type="button" onclick="loginWithGoogle()"
+                            class="w-full border border-helptani-green-600 hover:border-gray-400 text-gray-700 font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center space-x-2 hover:bg-gray-50 hover:shadow-md form-element animate-fade-in"
+                            style="animation-delay: 0.5s;">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24">
+                                <path fill="#4285F4"
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853"
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05"
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335"
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
+                            <span>Lanjutkan dengan Google</span>
+                        </button>
+
+                        <!-- Login Link -->
+                        <div class="text-center form-element animate-fade-in" style="animation-delay: 0.6s;">
+                            <span class="text-gray-600">Sudah memiliki akun? </span>
+                            <a href="/components/register.html"
+                                class="text-helptani-green font-medium hover:underline transition-all duration-200 hover:text-helptani-green-dark"
+                                onclick="">Daftar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and submission
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const privacy = document.getElementById('privacy').checked;
+
+            // Basic validation
+            if (!email || !phone || !password) {
+                alert('Mohon lengkapi semua field yang diperlukan');
+                return;
+            }
+
+            if (!privacy) {
+                alert('Mohon setujui kebijakan privasi dan syarat ketentuan');
+                return;
+            }
+
+            // Success simulation
+            showSuccessMessage();
+        });
+
+        function loginWithGoogle() {
+            alert('Fitur login dengan Google akan segera tersedia!');
+        }
+
+        function showLogin() {
+            alert('Halaman login akan dibuka');
+        }
+
+        function showSuccessMessage() {
+            const successHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+                        <div class="w-16 h-16 bg-helptani-green rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Pendaftaran Berhasil!</h3>
+                        <p class="text-gray-600 mb-6">Akun Anda telah berhasil dibuat. Silakan cek email untuk verifikasi.</p>
+                        <button onclick="closeSuccessMessage()" class="bg-helptani-green hover:bg-helptani-green-dark text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', successHTML);
+        }
+
+        function closeSuccessMessage() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Real-time validation feedback
+        document.getElementById('email').addEventListener('blur', function () {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email && !emailRegex.test(email)) {
+                this.classList.add('border-red-500');
+                this.classList.remove('border-gray-300');
+            } else {
+                this.classList.remove('border-red-500');
+                this.classList.add('border-gray-300');
+            }
+        });
+
+        document.getElementById('phone').addEventListener('input', function () {
+            let value = this.value.replace(/\D/g, '');
+            if (value.startsWith('62')) {
+                value = '+' + value;
+            } else if (value.startsWith('0')) {
+                value = '+62' + value.substring(1);
+            }
+            this.value = value;
+        });
+
+        document.getElementById('masukBtn').addEventListener('click', function () {
+            window.location.href = 'home-page.html';
+        });
+    </script>
+</body>
+
+</html>
